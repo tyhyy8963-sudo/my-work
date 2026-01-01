@@ -1,0 +1,225 @@
+* {
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        #FEFAEA,
+        #C3CEA1,
+        #606C38,
+        #8D7053,
+        #4D3D2D
+    );
+    background-size: 300% 300%;
+    animation: bgFlow 80s ease-in-out infinite;
+}
+
+
+.profile-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 28px;
+    color: #000000;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 25px rgba(0, 0, 0, 0.08);
+    animation: cardEnter 1.3s ease forwards;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.profile-card {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto; /* لضمان التوسيط الأفقي */
+}
+
+.profile-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+    0 35px 70px rgba(0,0,0,0.55),
+    inset 0 0 35px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes cardEnter {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 20px;
+}
+
+.info-row.with-border {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+input {
+    width: 65%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: rgba(255,255,255,0.3);
+    color: #000;
+}
+
+/* Wrapper للأزرار */
+.action-buttons {
+    display: flex;
+    flex-direction: column; /* تحت بعض */
+    gap: 12px; /* مسافة بين الزرين */
+    margin-top: 20px;
+}
+
+/* أزرار مع ألوان متحركة */
+button.save-btn,
+a.cancel-btn {
+    width: 100%; /* ممتدة بعرض الكارد */
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+
+    background-size: 400% 400%; /* مهم للانيميشن */
+    animation: btnFlow 7s ease infinite;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.save-btn {
+    background: linear-gradient(45deg, #386641, #6a994e);
+}
+
+.cancel-btn {
+    background: linear-gradient(45deg, #780000, #c1121f );
+}
+
+@keyframes btnFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* تأثير hover */
+.save-btn:hover,
+.cancel-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.save-btn:active,
+.cancel-btn:active {
+    transform: scale(0.95);
+}
+
+
+
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    font-size: 15px;
+}
+
+.info-row.with-border {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Confirm Bar */
+#confirmBar {
+    position: fixed;
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(135deg, #0B76A0, #0d5c7a);
+    color: #f4f1de;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.4),
+        inset 0 0 15px rgba(255,255,255,0.1);
+}
+
+#confirmBar span { flex: 1; }
+
+#confirmBar button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+#confirmYesBtn {
+    background: linear-gradient(45deg, #4CAF50, #2e7d32);
+    color: #fff;
+}
+
+#confirmNoBtn {
+    background: linear-gradient(45deg, #e53935, #b71c1c);
+    color: #fff;
+}
+
+/* Notification */
+#notification {
+    position: fixed;
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    background-color: #606C38;
+    color: #f4f1de;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+
+

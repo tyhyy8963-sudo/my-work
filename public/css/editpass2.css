@@ -1,0 +1,190 @@
+/* editpass.css */
+/* الخط والبوكس */
+* {
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #FEFAEA, #C3CEA1, #606C38, #8D7053, #4D3D2D);
+    background-size: 300% 300%;
+    animation: bgFlow 80s ease-in-out infinite;
+}
+
+
+
+/* الغلاف والكارد */
+.profile-wrapper {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+    min-height:100vh;
+    padding:20px;
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(0,0,0,0.15);
+    backdrop-filter: blur(18px);
+    border-radius:22px;
+    padding:28px;
+    color:#000;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4), inset 0 0 25px rgba(255,255,255,0.08);
+    animation: cardEnter 1.3s ease forwards;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    max-width:420px;
+    width:100%;
+    position:relative;
+}
+
+.profile-card:hover {
+    transform: translateY(1px) scale(1.02);
+    box-shadow:0 35px 70px rgba(0,0,0,0.55), inset 0 0 35px rgba(255,255,255,0.12);
+}
+
+@keyframes cardEnter {
+    from { opacity:0; transform: translateY(40px) scale(0.95); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+}
+
+h2.title {
+    text-align:center;
+    margin-bottom:25px;
+    font-size:22px;
+}
+
+/* الحقول */
+input[type="password"] {
+    width: 100%;
+    padding:16px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    font-size:1.1rem;
+    margin-bottom:15px;
+    background-color: rgba(255,255,255,0.6);
+    color:#333;
+    outline:none;
+}
+
+input[type="password"]:focus {
+    border-color:#000000;
+    box-shadow:0 0 10px rgba(53, 54, 54, 0.3);
+}
+
+/* رابط نسيت كلمة المرور */
+.forgot-password {
+    display:block;
+    margin-bottom:25px;
+    font-size:0.95rem;
+    color:#000000;
+    text-decoration:underline;
+    cursor:pointer;
+    transition: opacity 0.2s ease;
+}
+
+.forgot-password:hover {
+    opacity:0.7;
+}
+
+/* الأزرار */
+.buttons {
+    margin-top:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.submit-btn {
+    padding:14px;
+    border-radius:14px;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+    color:#fff;
+    background: linear-gradient(45deg, #023e8a, #21719c);
+    background-size:400% 400%;
+    animation: btnFlow 7s ease infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@keyframes btnFlow {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.submit-btn:hover {
+    transform:scale(1.05);
+    box-shadow:0 10px 25px rgba(0,0,0,0.35);
+}
+
+.submit-btn:active {
+    transform:scale(0.95);
+}
+
+/* زر الإغلاق (الرجوع) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0,0,0,0.3);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(0,0,0,0.6);
+    transform: scale(1.1);
+}
+
+/* إشعار بسيط أعلى الصفحة (بدون نعم/لا) */
+#confirmBar {
+    position: fixed;
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(135deg, #0B76A0, #0d5c7a);
+    color: #f4f1de;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 10001;
+    display: none;            /* يظهر فقط عند الحاجة */
+    align-items: center;
+    gap: 12px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.1);
+    max-width: 90%;
+}
+
+#confirmBar span {
+    flex: 1;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width:768px){
+    .profile-card{padding:34px;}
+    h2.title{font-size:20px;}
+}
+@media (max-width:480px){
+    .profile-card{padding:32px 26px; border-radius:18px;}
+}

@@ -1,0 +1,295 @@
+* {
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative; /* مهم للخلفية */
+    background: linear-gradient(
+        135deg,
+        #FEFAEA,
+        #C3CEA1,
+        #606C38,
+        #8D7053,
+        #4D3D2D
+    );
+    background-size: 300% 300%;
+    animation: bgFlow 80s ease-in-out infinite;
+}
+
+
+
+/* الحاوية لتوسيط الكارد تمامًا */
+.profile-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh; /* مهم للحفاظ على الوسط عموديًا */
+    z-index: 1; /* فوق الخلفية */
+    padding: 20px; /* مسافة بسيطة على الشاشات الصغيرة */
+    box-sizing: border-box;
+}
+
+.profile-card {
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 28px;
+    color: #000000;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4),
+    inset 0 0 25px rgba(255,255,255,0.08);
+    animation: cardEnter 1.3s ease forwards;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.profile-card {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto; /* لضمان التوسيط الأفقي */
+}
+
+.profile-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+    0 35px 70px rgba(0,0,0,0.55),
+    inset 0 0 35px rgba(255,255,255,0.12);
+}
+.close-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0,0,0,0.3);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(0,0,0,0.6);
+    transform: scale(1.1);
+}
+
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    font-size: 15px;
+}
+
+.label {
+    opacity: 0.85;
+}
+
+.value {
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@keyframes btnFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.edit-btn,
+.logout-btn {
+    width: 100%;
+}
+
+.edit-btn {
+    text-align: center;
+    padding: 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+
+    background: linear-gradient(
+        45deg,
+        #023e8a,
+        #0077b6
+    );
+    background-size: 400% 400%;
+    animation: btnFlow 7s ease infinite;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.edit-btn:active {
+    transform: scale(0.95);
+}
+
+/* ========================= */
+/* زر تسجيل الخروج */
+/* ========================= */
+.logout-btn  {
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    color: #fff;
+
+    background: linear-gradient(
+        45deg,
+        #780000,
+        #c1121f
+    );
+    background-size: 400% 400%;
+    animation: btnFlow 7s ease infinite;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logout-btn:hover  {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+.logout-btn:active  {
+    transform: scale(0.95);
+}
+
+/* ========================= */
+/* شريط التأكيد (Confirm Bar) */
+/* ========================= */
+#confirmBar {
+    position: fixed;
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(135deg, #0B76A0, #0d5c7a);
+    color: #f4f1de;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    gap: 12px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.4),
+        inset 0 0 15px rgba(255,255,255,0.1);
+
+    animation: confirmSlide 0.35s ease forwards;
+}
+
+@keyframes confirmSlide {
+    from {
+        opacity: 0;
+        transform: translateX(50%) translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(50%) translateY(0);
+    }
+}
+
+#confirmBar span {
+    flex: 1;
+    white-space: nowrap;
+}
+
+/* ========================= */
+/* أزرار نعم / لا */
+/* ========================= */
+#confirmBar button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+#confirmYesBtn {
+    background: linear-gradient(45deg, #4CAF50, #2e7d32);
+    color: #fff;
+}
+
+#confirmNoBtn {
+    background: linear-gradient(45deg, #e53935, #b71c1c);
+    color: #fff;
+}
+
+#confirmBar button:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+}
+
+#confirmBar button:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 1024px) {
+    .profile-card {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-card {
+        max-width: 95%;
+        padding: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        max-width: 100%;
+        padding: 32px 26px;
+        border-radius: 18px;
+    }
+}
+
+

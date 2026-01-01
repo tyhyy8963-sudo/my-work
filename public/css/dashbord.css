@@ -1,0 +1,283 @@
+
+* {
+    box-sizing: border-box;
+    font-family: Tahoma, sans-serif;
+}
+
+html {
+    direction: rtl;
+}
+
+body {
+    margin: 0;
+    background-color: #f4f1de;
+    position: relative;
+    padding-bottom: 50px; /* لمنع انحشار المحتوى مع الفوتر */
+}
+
+/* Header */
+.header {
+    padding: 25px 40px;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    border-radius: 0px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    background: linear-gradient(180deg, rgba(254,250,234,0.6), rgba(195,206,161,0.5), rgba(96,108,56,0.5));
+    background-size: 100% 400%;
+    animation: bgFlowSlow 60s ease-in-out infinite;
+    backdrop-filter: blur(15px);
+    color: #333;
+}
+
+@keyframes bgFlowSlow {
+    0%   { background-position: 50% 0%; }
+    50%  { background-position: 50% 100%; }
+    100% { background-position: 50% 0%; }
+}
+
+/* Info Card */
+.info-card {
+    position: relative;
+    display: flex;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    color: #000;
+    font-weight: bold;
+    font-size: 18px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 18px;
+    overflow: hidden;
+    min-width: 250px;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.info-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+
+/* الأيقونة */
+.profile-icon {
+    position: absolute;
+    bottom: 75%;
+    left: 93%;
+    font-size: 23px;
+    text-decoration: none;
+    cursor: pointer;
+    color: #000;
+    transition: transform 0.2s;
+}
+
+.profile-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Teacher Info */
+.teacher-info {
+    padding: 20px 30px;
+    line-height: 1.8;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: right;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* إزالة خطوط الروابط بدون التأثير على التصميم */
+.info-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+.info-card-link * {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Students Count */
+.students-count {
+    padding: 20px 25px;
+    text-align: center;
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+    min-width: 120px;
+}
+
+.students-count p {
+    margin: 0 0 10px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.count {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 8px 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Content */
+.content { padding: 20px; overflow-x: auto; }
+
+/* Student Rows */
+.student-row {
+    margin: 10px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Inputs */
+.student-row input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #000000;
+    background-color: #f4f1de;
+    min-width: 100px;
+    font-size: 16px;
+}
+
+.student-row input:disabled {
+    background-color: linear-gradient(180deg, rgba(254,250,234,0.6), rgba(195,206,161,0.5), rgba(96,108,56,0.5));
+    color: #000000;
+}
+
+/* Saved / Editing States */
+.student-row.saved input {
+    background-color: linear-gradient(180deg, rgba(254,250,234,0.6), rgba(195,206,161,0.5), rgba(96,108,56,0.5));
+    pointer-events: none;
+}
+.student-row.editing input {
+    background-color: #f4f1de;
+    border-color: #000;
+    pointer-events: auto;
+}
+
+/* Buttons */
+.student-row .add-btn,
+.student-row button.save,
+.student-row button.edit,
+.student-row button.delete {
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #f4f1de;
+    border: 1px solid #000;
+    background-size: 400% 400%;
+    animation: btnFlow 7s ease infinite;
+}
+
+.student-row .add-btn { background-image: linear-gradient(45deg, #723d46, #472d30); }
+.student-row button.save { background-image: linear-gradient(45deg, #4f772d, #31572c); }
+.student-row button.edit { background-image: linear-gradient(45deg, #0096c7, #023e8a); }
+.student-row button.delete { background-image: linear-gradient(45deg, #c1121f, #780000); }
+
+.student-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+@keyframes btnFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Divider */
+.divider {
+    border-top: 1px solid #000;
+    margin: 10px 0;
+    width: 100%;
+}
+
+/* Notifications */
+#notification, #confirmBar {
+    position: fixed;
+    top: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 10000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90%;
+    transition: all 0.3s ease;
+}
+
+/* NOTIFICATION */
+#notification {
+    padding: 12px 20px;
+    color: #f4f1de;
+    opacity: 0;
+    pointer-events: none;
+}
+#notification.show { opacity: 1; pointer-events: auto; }
+#notification.success { background-color: #606C38; }
+#notification.error { background-color: #e53935; }
+#notification.warning { background-color: #bfad38; color: #000; }
+
+/* CONFIRM BAR — تم تعديله ليصبح بنفس قياسات notification */
+#confirmBar {
+    display: none;
+    padding: 12px 20px; /* نفس قياس الإشعار */
+    gap: 12px;
+    background-color: #0B76A0;
+    color: #f4f1de;
+    border-radius: 10px;
+}
+
+#confirmBar span {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#confirmBar button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#confirmYesBtn { background-color: #4CAF50; color: #fff; }
+#confirmNoBtn  { background-color: #e53935; color: #fff; }
+
+#confirmBar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* القياسات المتوسطة والصغيرة */
+@media (max-width: 1024px) {
+    .profile-icon { bottom: 75%; left: 90%; font-size: 22px; }
+}
+
+@media (max-width: 768px) {
+    .profile-icon { bottom: 70%; left: 80%; font-size: 20px; }
+}
+
+@media (max-width: 480px) {
+    .profile-icon { bottom: 65%; left: 78%; font-size: 18px; }
+}
